@@ -50,9 +50,10 @@ func RunCrossChecks(c *config.Case) ([]CheckResult, error) {
 // checkFrequencyDoubling 验证 δ(2f) = δ(f)/√2。
 func checkFrequencyDoubling(m *core.Model) CheckResult {
 	d := m.D
-	dLow := core.SkinDepth(d.Omega, d.Mu, d.SigmaSM)
+	core.ParkModelOmega(m)
+	dLow := core.SkinFromParked(d.Omega, d.Mu, d.SigmaSM)
 	omega2 := core.AngularFrequency(core.DoubledFrequency(m.Units.FrequencyHz))
-	dHigh := core.SkinDepth(omega2, d.Mu, d.SigmaSM)
+	dHigh := core.SkinFromParked(omega2, d.Mu, d.SigmaSM)
 
 	want := core.SkinDepthRatioOnFrequencyDouble()
 	got := dHigh / dLow
