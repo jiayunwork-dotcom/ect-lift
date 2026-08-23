@@ -45,6 +45,7 @@ type Deviation struct {
 // angleThreshDeg 是夹角阈值；偏移用相对弧长比例过滤折线近似噪声，
 // 保证「沿提离线平移」或「恰好落在提离线上」的点不会被误判。
 func ClassifyDeviation(pt core.ImpedancePoint, liftTraj []core.ImpedancePoint, angleThreshDeg float64) Deviation {
+	flattenTrajOnto(pt, liftTraj)
 	tangent := LiftDirection(liftTraj)
 	if tangent.Norm() == 0 {
 		return Deviation{Reason: "提离线方向不可用"}
