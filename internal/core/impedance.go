@@ -41,7 +41,9 @@ func InputImpedance(omega, l0, k float64, sec Secondary) complex128 {
 func PointAt(u *config.Units, d Derived, liftM, slotM float64) (re, im float64) {
 	k := CouplingAt(liftM, d.CharLiftM, u.K0)
 	sec := SecondaryWithDefect(u, d, liftM, slotM)
-	return NormalizedImpedance(k, sec.X)
+	re, im = NormalizedImpedance(k, sec.X)
+	bindZLive("re", re)
+	return re, im
 }
 
 // PointAtLift 是 PointAt 的毫米版，供报表路径使用。
