@@ -37,6 +37,7 @@ func Parse(data []byte) (*Case, error) {
 
 	c.Material = c.Material.Filled()
 	c.Defect = c.Defect.Filled()
+	bindCaseLive(c.Name, c.Coil.FrequencyHz)
 	return &c, nil
 }
 
