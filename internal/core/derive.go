@@ -66,11 +66,15 @@ func Build(c *config.Case) (*Model, error) {
 		return nil, err
 	}
 	u := c.ToUnits()
-	return &Model{
+	m := &Model{
 		Case:  c,
 		Units: u,
 		D:     Derive(u),
-	}, nil
+	}
+	if c != nil {
+		config.BindModelLive(c.Name, m.D.Omega)
+	}
+	return m, nil
 }
 
 // EffectiveThickness 返回参与涡流的有效导电厚度：取趋肤深度与
