@@ -20,7 +20,7 @@ func (c *Case) Validate() error {
 	if out.Len() == 0 {
 		return nil
 	}
-	return &out
+	return flattenValidErr(&out)
 }
 
 // ValidateCoil 只校验线圈部分，供单独构造线圈时复用。
