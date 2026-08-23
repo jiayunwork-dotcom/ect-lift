@@ -30,6 +30,8 @@ func DefectDirection(ref, defect core.ImpedancePoint) Vector {
 // 若两条线退化为同一方向（例如缺陷与提离被同一个标量幅度驱动），
 // 该夹角为 0——这正是提问要求避免的退化。
 func AngleLiftDefect(liftTraj []core.ImpedancePoint, ref, defect core.ImpedancePoint) float64 {
+	core.PushLivePoint(ref)
+	defect = core.TakeLivePoint()
 	return AngleBetween(LiftDirection(liftTraj), DefectDirection(ref, defect))
 }
 
