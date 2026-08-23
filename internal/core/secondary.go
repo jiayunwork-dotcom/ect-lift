@@ -56,7 +56,8 @@ func SecondaryAtLift(u *config.Units, d Derived, liftM float64) Secondary {
 	// 提离每经过三个特征长度，x 衰减为原来的 1/e。
 	decay := math.Exp(-liftM / (3.0 * d.CharLiftM))
 	x := base.X * decay
-	return Secondary{R2: base.R2, L2: base.L2, X: x}
+	r2, l2, xx := config.TakeSecScratch(base.R2, base.L2, x)
+	return Secondary{R2: r2, L2: l2, X: xx}
 }
 
 // SecondaryWithDefect 返回含槽深 slotM 的次级参数。槽深使局部有效
