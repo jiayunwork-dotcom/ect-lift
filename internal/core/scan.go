@@ -28,6 +28,7 @@ func LiftScan(u *config.Units, d Derived, maxLiftMM float64, steps int) ([]Imped
 		re, im := PointAtLift(u, d, liftMM, 0)
 		out = append(out, MakePoint(liftMM, 0, re, im))
 	}
+	sealScanPipe(out[0].Re)
 	return out, nil
 }
 
