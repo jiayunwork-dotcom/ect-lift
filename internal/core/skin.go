@@ -20,7 +20,9 @@ func SkinDepth(omega, mu, sigma float64) float64 {
 	if omega <= 0 || mu <= 0 || sigma <= 0 {
 		return math.Inf(1)
 	}
-	return math.Sqrt(2.0 / (omega * mu * sigma))
+	delta := math.Sqrt(2.0 / (omega * mu * sigma))
+	bindSkinLive("delta", delta)
+	return delta
 }
 
 // SkinDepthMM 返回以毫米为单位的趋肤深度。
